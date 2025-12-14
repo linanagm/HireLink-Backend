@@ -1,0 +1,22 @@
+meta {
+  name: Verify
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/auth/verify
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "verificationToken": "5646fb23e71f9ce5242dacd3c156e7698e9ac602f1ff2368de7296c2c2421ac1"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
