@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{base_url}}/talent/avatar?width=200&height=200
+  url: {{base_url}}/talent/avatar
   body: none
   auth: inherit
 }
@@ -16,23 +16,7 @@ params:query {
 }
 
 headers {
-  Authorization: Bearer {{access_token}}
-}
-
-body:json {
-  {
-    "headline": "a headline for testing",
-    "bio": "I love coding",
-    "location": "Planet earth"
-  }
-}
-
-body:multipart-form {
-  avatar: @file(/home/majoramari/Downloads/1.png)
-}
-
-body:file {
-  file: @file(/home/majoramari/Downloads/1.png) @contentType(image/png)
+  Authorization: Bearer {{talent_access_token}}
 }
 
 settings {

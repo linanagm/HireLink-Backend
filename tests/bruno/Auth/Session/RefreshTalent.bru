@@ -1,0 +1,23 @@
+meta {
+  name: RefreshTalent
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/auth/refresh
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  const token = res.body.data.token;
+
+  bru.setEnvVar("talent_access_token", token);
+  bru.setEnvVar("access_token", token);
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
